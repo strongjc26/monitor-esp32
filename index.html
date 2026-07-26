@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor ESP32 en Tiempo Real</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 350px;
+      width: 100%;
+    }
+    h1 {
+      color: #333;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .number-box {
+      font-size: 80px;
+      font-weight: bold;
+      color: #007bff;
+      margin: 20px 0;
+      transition: all 0.3s ease;
+    }
+    .status {
+      font-size: 14px;
+      color: #28a745;
+      font-weight: 500;
+    }
+  </style>
+
+  <!-- Librería gratuita de Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Pasajeros / N° Aleatorio</h1>
+    <div id="valor" class="number-box">--</div>
+    <div class="status">● Conectado a Firebase</div>
+  </div>
+
+  <script>
+    // 1. REEMPLAZA ESTA URL CON LA DE TU FIREBASE
+    const firebaseConfig = {
+      databaseURL: "https://mi-monitor-esp32-default-rtdb.firebaseio.com"
+    };
+
+    // Inicializar Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    // Conectar a la variable "numero"
+    const dbRef = firebase.database().ref('numero');
+
+    // Escuchar cambios en tiempo real
+    dbRef.on('value', (snapshot) => {
+      const valorRecibido = snapshot.val();
+      document.getElementById('valor').innerText = valorRecibido !== null ? valorRecibido : '--';
+    });
+  </script>
+</body>
+</html>
